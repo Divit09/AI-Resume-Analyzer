@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}AI Resume Analyzer{% endblock %}</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <!-- Custom CSS (dark/light variables + app styles) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+</head>
+
+<!-- Apply dark mode class BEFORE the page renders to avoid flicker -->
+<script>
+  if (localStorage.getItem("theme") === "dark") {
+    document.documentElement.classList.add("dark-mode");
+  }
+</script>
+
+<body>
+
+<!-- ═══════════════════════════════ NAVBAR ════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg shadow-sm" id="mainNavbar">
+  <div class="container">
+
+    <!-- Brand / Home icon -->
+    <a class="navbar-brand fw-bold" href="{{ url_for('index') }}">
+      <i class="bi bi-file-earmark-person-fill me-2"></i>AI Resume Analyzer
+    </a>
+
+    <!-- Mobile toggle -->
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navContent">
+
+      <!-- Left links -->
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('index') }}">
+            <i class="bi bi-house me-1"></i>Home
+          </a>
+        </li>
+      </ul>
+
+      <!-- Right side: Dark/Light toggle + auth links -->
+      <ul class="navbar-nav align-items-center gap-2">
+
+        <!-- 🌙 / ☀️ Dark/Light Mode Toggle -->
+        <li class="nav-item">
+          <button class="btn btn-sm btn-outline-secondary rounded-pill px-3"
+                  id="themeToggle" title="Toggle dark/light mode">
+            <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+            <span id="themeLabel" class="ms-1">Dark</span>
+          </button>
+        </li>
+
+        {% if current_user %}
+          <!-- Logged-in: show username + logout -->
+          <li class="nav-item">
+            <span class="navbar-text">
+              <i class="bi bi-person-circle me-1 text-success"></i>
+              <strong>{{ current_user.username }}</strong>
+            </span>
+          </li>
+          <li class="nav-item">
+            <a href="{{ url_for('logout') }}" class="btn btn-sm btn-outline-danger">
+              <i class="bi bi-box-arrow-right me-1"></i>Logout
+            </a>
+          </li>
+        {% else %}
+          <!-- Guest: show login + register -->
+          <li class="nav-item">
+            <a href="{{ url_for('login') }}" class="btn btn-sm btn-outline-primary">
+              <i class="bi bi-box-arrow-in-right me-1"></i>Login
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{{ url_for('register') }}" class="btn btn-sm btn-primary">
+              <i class="bi bi-person-plus me-1"></i>Register
+            </a>
+          </li>
+        {% endif %}
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════ FLASH MESSAGES ═══════════════════════════════ -->
+<div class="container mt-3">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+</div>
+
+<!-- ═══════════════════════ PAGE CONTENT ════════════════════════════════ -->
+<main class="container my-4">
+  {% block content %}{% endblock %}
+</main>
+
+<!-- ═══════════════════════ FOOTER ══════════════════════════════════════ -->
+<footer class="text-center text-muted py-3 border-top mt-5">
+  <small>&copy; 2024 AI Resume Analyzer &mdash; Flask + SQLite3</small>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ════════════════ Dark / Light Mode Toggle Script ════════════════════ -->
+<script>
+  /* Read saved theme on every page load */
+  const html       = document.documentElement;
+  const toggleBtn  = document.getElementById("themeToggle");
+  const themeIcon  = document.getElementById("themeIcon");
+  const themeLabel = document.getElementById("themeLabel");
+
+  /* Update the button icon/label to match current theme */
+  function syncToggleButton() {
+    if (html.classList.contains("dark-mode")) {
+      themeIcon.className  = "bi bi-sun-fill";
+      themeLabel.textContent = "Light";
+    } else {
+      themeIcon.className  = "bi bi-moon-stars-fill";
+      themeLabel.textContent = "Dark";
+    }
+  }
+
+  /* Toggle on click and save preference in localStorage */
+  toggleBtn.addEventListener("click", () => {
+    html.classList.toggle("dark-mode");
+    const isDark = html.classList.contains("dark-mode");
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+    syncToggleButton();
+  });
+
+  syncToggleButton();   // initialise button state
+</script>
+
+</body>
+</html>

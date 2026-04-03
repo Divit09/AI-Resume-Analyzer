@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Home – AI Resume Analyzer{% endblock %}
+
+{% block content %}
+
+<!-- ── Hero / Upload Card (only shown when logged in) ── -->
+{% if current_user %}
+<div class="row justify-content-center mb-5">
+  <div class="col-lg-7">
+    <div class="card shadow border-0">
+      <div class="card-body p-4">
+        <h2 class="card-title mb-1">
+          <i class="bi bi-cloud-upload text-primary me-2"></i>Upload Your Resume
+        </h2>
+        <p class="text-muted mb-3">
+          Hi <strong>{{ current_user.username }}</strong>! Upload a PDF to get instant analysis.
+        </p>
+
+        <form action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label for="name" class="form-label fw-semibold">Candidate Name</label>
+            <input type="text" class="form-control" id="name" name="name"
+                   placeholder="e.g. John Doe" required/>
+          </div>
+          <div class="mb-3">
+            <label for="resume" class="form-label fw-semibold">Resume (PDF, max 5 MB)</label>
+            <input type="file" class="form-control" id="resume" name="resume"
+                   accept=".pdf" required/>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">
+            <i class="bi bi-search me-1"></i>Analyze Resume
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% else %}
+<!-- ── Guest Banner ── -->
+<div class="row justify-content-center mb-5">
+  <div class="col-lg-6 text-center">
+    <div class="card shadow border-0 p-5">
+      <i class="bi bi-file-earmark-person-fill display-3 text-primary mb-3"></i>
+      <h3>AI Resume Analyzer</h3>
+      <p class="text-muted">Upload your resume to get skill analysis and improvement suggestions.</p>
+      <div class="d-flex gap-2 justify-content-center mt-3">
+        <a href="{{ url_for('login') }}" class="btn btn-primary">
+          <i class="bi bi-box-arrow-in-right me-1"></i>Login
+        </a>
+        <a href="{{ url_for('register') }}" class="btn btn-outline-primary">
+          <i class="bi bi-person-plus me-1"></i>Register
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- ── Resume List ── -->
+{% if current_user %}
+  <h4 class="mb-3"><i class="bi bi-list-ul me-2 text-primary"></i>Your Uploaded Resumes</h4>
+
+  {% if resumes %}
+  <div class="card shadow border-0">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-primary">
+            <tr>
+              <th>#</th>
+              <th>Candidate Name</th>
+              <th>File</th>
+              <th>Words</th>
+              <th>Uploaded</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in resumes %}
+            <tr>
+              <td>{{ r.id }}</td>
+              <td class="fw-semibold">{{ r.name }}</td>
+              <td><span class="badge bg-secondary"><i class="bi bi-file-pdf me-1"></i>{{ r.filename }}</span></td>
+              <td>{{ r.word_count }}</td>
+              <td>{{ r.uploaded_at[:16] }}</td>
+              <td class="text-center">
+                <a href="{{ url_for('result', resume_id=r.id) }}"
+                   class="btn btn-sm btn-outline-primary me-1" title="View">
+                  <i class="bi bi-eye"></i>
+                </a>
+                <a href="{{ url_for('edit', resume_id=r.id) }}"
+                   class="btn btn-sm btn-outline-warning me-1" title="Edit">
+                  <i class="bi bi-pencil"></i>
+                </a>
+                <form action="{{ url_for('delete', resume_id=r.id) }}" method="POST"
+                      class="d-inline"
+                      onsubmit="return confirm('Delete this resume?')">
+                  <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="alert alert-info">
+    <i class="bi bi-info-circle me-2"></i>No resumes uploaded yet. Upload your first one above!
+  </div>
+  {% endif %}
+{% endif %}
+
+{% endblock %}

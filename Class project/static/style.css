@@ -1,0 +1,169 @@
+/* ════════════════════════════════════════════════════════════════
+   style.css  –  AI Resume Analyzer
+   Supports Light Mode (default) and Dark Mode (.dark-mode on <html>)
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── 1. CSS Custom Properties (Light Mode) ─────────────────────── */
+:root {
+  --bg:          #f4f7fb;
+  --surface:     #ffffff;
+  --surface-alt: #f0f4f8;
+  --text:        #1a1a2e;
+  --text-muted:  #6c757d;
+  --border:      #dee2e6;
+  --navbar-bg:   #0d6efd;
+  --navbar-text: #ffffff;
+  --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --input-bg:    #ffffff;
+  --input-text:  #212529;
+  --badge-alt:   #6c757d;
+  --transition:  background-color 0.3s ease, color 0.3s ease,
+                 border-color 0.3s ease;
+}
+
+/* ── 2. CSS Custom Properties (Dark Mode) ──────────────────────── */
+.dark-mode {
+  --bg:          #0f1117;
+  --surface:     #1a1d27;
+  --surface-alt: #22263a;
+  --text:        #e8eaf0;
+  --text-muted:  #9299ad;
+  --border:      #2e3348;
+  --navbar-bg:   #111827;
+  --navbar-text: #e8eaf0;
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  --input-bg:    #22263a;
+  --input-text:  #e8eaf0;
+}
+
+/* ── 3. Base Resets ────────────────────────────────────────────── */
+*, *::before, *::after {
+  transition: var(--transition);
+  box-sizing: border-box;
+}
+
+html, body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ── 4. Navbar ─────────────────────────────────────────────────── */
+#mainNavbar {
+  background-color: var(--navbar-bg) !important;
+}
+
+#mainNavbar .navbar-brand,
+#mainNavbar .nav-link,
+#mainNavbar .navbar-text {
+  color: var(--navbar-text) !important;
+}
+
+#mainNavbar .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* ── 5. Cards ──────────────────────────────────────────────────── */
+.card {
+  background-color: var(--surface);
+  border-color: var(--border) !important;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+}
+
+.card-header {
+  border-radius: 12px 12px 0 0 !important;
+  border-bottom-color: var(--border) !important;
+}
+
+/* Dark mode: override Bootstrap card header backgrounds */
+.dark-mode .card-header.bg-success { background-color: #14532d !important; }
+.dark-mode .card-header.bg-warning { background-color: #78350f !important; color: #fde68a !important; }
+.dark-mode .card-header.bg-light   { background-color: var(--surface-alt) !important; color: var(--text) !important; }
+.dark-mode .table-primary           { background-color: #1e3a5f !important; color: var(--text) !important; }
+
+/* ── 6. Auth Cards ─────────────────────────────────────────────── */
+.auth-card {
+  border-radius: 14px;
+}
+
+/* ── 7. Forms & Inputs ─────────────────────────────────────────── */
+.form-control,
+.form-select {
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  border-color: var(--border);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+}
+
+/* Input group text (icon boxes) */
+.input-group-text {
+  background-color: var(--surface-alt);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+/* ── 8. Tables ─────────────────────────────────────────────────── */
+.table {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.table-hover > tbody > tr:hover {
+  background-color: var(--surface-alt);
+  color: var(--text);
+}
+
+/* ── 9. Alerts ─────────────────────────────────────────────────── */
+.dark-mode .alert-info    { background-color: #0c3547; color: #a5d8f0; border-color: #1a5276; }
+.dark-mode .alert-success { background-color: #0d3321; color: #6ee7b7; border-color: #14532d; }
+.dark-mode .alert-danger  { background-color: #3b0f0f; color: #fca5a5; border-color: #7f1d1d; }
+.dark-mode .alert-warning { background-color: #3b2800; color: #fde68a; border-color: #78350f; }
+
+/* ── 10. List Groups ───────────────────────────────────────────── */
+.list-group-item {
+  background-color: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+/* ── 11. Badges ────────────────────────────────────────────────── */
+.badge {
+  font-size: 0.78rem;
+  padding: 0.35em 0.7em;
+  border-radius: 6px;
+}
+
+/* ── 12. Buttons (outline variants in dark) ────────────────────── */
+.dark-mode .btn-outline-secondary {
+  color: #adb5bd;
+  border-color: #adb5bd;
+}
+.dark-mode .btn-outline-secondary:hover {
+  background-color: #adb5bd;
+  color: #0f1117;
+}
+
+/* ── 13. Footer ────────────────────────────────────────────────── */
+footer {
+  background-color: var(--bg);
+  border-color: var(--border) !important;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ── 14. Dark mode toggle button ───────────────────────────────── */
+#themeToggle {
+  font-size: 0.82rem;
+}

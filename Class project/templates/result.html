@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Analysis – {{ resume.name }}{% endblock %}
+
+{% block content %}
+
+<!-- Header Row -->
+<div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+  <div>
+    <h2 class="mb-0">
+      <i class="bi bi-file-earmark-bar-graph text-primary me-2"></i>Resume Analysis
+    </h2>
+    <p class="text-muted mb-0">
+      Candidate: <strong>{{ resume.name }}</strong>
+      &nbsp;|&nbsp;
+      <span class="badge bg-secondary"><i class="bi bi-file-pdf me-1"></i>{{ resume.filename }}</span>
+      &nbsp;|&nbsp;
+      <span class="badge bg-info text-dark">{{ resume.word_count }} words</span>
+    </p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('edit', resume_id=resume.id) }}" class="btn btn-outline-warning btn-sm">
+      <i class="bi bi-pencil me-1"></i>Edit
+    </a>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-sm">
+      <i class="bi bi-arrow-left me-1"></i>Back
+    </a>
+  </div>
+</div>
+
+<div class="row g-4">
+
+  <!-- Skills Found -->
+  <div class="col-md-6">
+    <div class="card shadow border-0 h-100">
+      <div class="card-header bg-success text-white fw-semibold">
+        <i class="bi bi-check-circle me-2"></i>Skills Found
+      </div>
+      <div class="card-body">
+        {% if skills_list %}
+          {% for category, skills in skills_list %}
+            <p class="mb-1 text-muted small fw-bold text-uppercase">{{ category }}</p>
+            <div class="mb-3">
+              {% for skill in skills %}
+                <span class="badge bg-success me-1 mb-1">{{ skill }}</span>
+              {% endfor %}
+            </div>
+          {% endfor %}
+        {% else %}
+          <p class="text-muted">
+            No recognisable skills found.
+            Ensure your PDF has selectable (non-scanned) text.
+          </p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Suggestions -->
+  <div class="col-md-6">
+    <div class="card shadow border-0 h-100">
+      <div class="card-header bg-warning text-dark fw-semibold">
+        <i class="bi bi-lightbulb me-2"></i>Improvement Suggestions
+      </div>
+      <div class="card-body">
+        {% if suggestions %}
+          <ul class="list-group list-group-flush">
+            {% for s in suggestions %}
+              <li class="list-group-item ps-0 bg-transparent">
+                <i class="bi bi-arrow-right-circle text-warning me-2"></i>{{ s }}
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted">No suggestions – great resume! ✅</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Notes -->
+{% if resume.notes %}
+<div class="card shadow border-0 mt-4">
+  <div class="card-header fw-semibold">
+    <i class="bi bi-sticky me-2"></i>Notes
+  </div>
+  <div class="card-body">{{ resume.notes }}</div>
+</div>
+{% endif %}
+
+{% endblock %}

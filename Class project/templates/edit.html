@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Edit – {{ resume.name }}{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="card shadow border-0">
+      <div class="card-header bg-warning text-dark fw-semibold">
+        <i class="bi bi-pencil-square me-2"></i>Edit Resume Record
+      </div>
+      <div class="card-body p-4">
+        <form action="{{ url_for('edit', resume_id=resume.id) }}" method="POST">
+
+          <div class="mb-3">
+            <label for="name" class="form-label fw-semibold">Candidate Name</label>
+            <input type="text" class="form-control" id="name" name="name"
+                   value="{{ resume.name }}" required/>
+          </div>
+
+          <div class="mb-3">
+            <label for="notes" class="form-label fw-semibold">
+              Notes <span class="text-muted small">(optional)</span>
+            </label>
+            <textarea class="form-control" id="notes" name="notes"
+                      rows="4" placeholder="Add any notes about this candidate...">{{ resume.notes or '' }}</textarea>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-warning flex-grow-1">
+              <i class="bi bi-save me-1"></i>Save Changes
+            </button>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+              <i class="bi bi-x-circle me-1"></i>Cancel
+            </a>
+          </div>
+
+        </form>
+      </div>
+    </div>
+    <p class="mt-3 text-muted text-center small">
+      File: <strong>{{ resume.filename }}</strong> &mdash; Uploaded: {{ resume.uploaded_at[:16] }}
+    </p>
+  </div>
+</div>
+
+{% endblock %}
